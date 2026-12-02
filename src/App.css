@@ -1,0 +1,85 @@
+@import url('https://googleapis.com');
+@import "tailwindcss";
+
+
+@theme {
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+   --font-cinzel: 'Cinzel', serif;
+  --font-cinzel-decorative: 'Cinzel   Decorative', serif;
+  --font-playfair: 'Playfair Display', serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-unifraktur: 'UnifrakturMaguntia', cursive;
+  --font-pirata: 'Pirata One', system-ui;
+  --font-lora: 'Lora', serif;
+  --font-eb-garamond: 'EB Garamond', serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-lato: 'Lato', sans-serif;
+}
+
+
+:root {
+  color-scheme: dark;
+
+  --base-100: #eee9e5;
+  --base-200: #c5ee5a;
+  --base-300: #ff5490;
+  --base-400: #7e6dff;
+  --base-500: #f08bff;
+  --base-600: #ec71bf;
+  --base-700: #111111;
+
+}
+
+html,
+body, 
+#root {
+  min-height: 100 vh;
+  margin: 0;
+}
+
+
+.card {
+  position: abosolute;
+  top: 50%;
+  left: 50%;
+  width: 70%;
+  aspect-ratio: 16 / 8;
+  padding: 2rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  will-change: transform;
+  overflow: hidden;
+}
+
+.card#card-1 {
+  background-color: var(--base-200);
+  color: var(--base-700);
+}
+.card#card-2 {
+  background-color: var(--base-300);
+  color: var(--base-100);
+}
+.card#card-3 {
+  background-color: var(--base-400);
+  color: var(--base-100);
+}
+.card#card-4 {
+  background-color: var(--base-400);
+  color: var(--base-700 );
+}
+.card#card-5 {
+  background-color: var(--base-100);
+  color: var(--base-700);
+}
+
+@media (max-width: 1000px) {
+  .card {
+    width: 90%;
+    height: 50%;
+  }
+}
