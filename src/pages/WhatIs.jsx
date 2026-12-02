@@ -70,7 +70,7 @@ function WhatIs({ onBack }) {
           });
         } else {
           const dir = getEnterDirection(i);
-          gsap.set(card, {
+          gsap.set(card,{
             xPercent: -50 + cardEnterX * dir,
             yPercent: -50,
             rotation: cardEnterRotation * dir,
