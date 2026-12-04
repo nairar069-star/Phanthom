@@ -5,6 +5,7 @@ import Settings from './pages/Settings'
 import About from './pages/About'
 import WhatIs from './pages/WhatIs'
 
+
 function App() {
   const [screen, setScreen] = useState('menu')
 
@@ -17,15 +18,17 @@ function App() {
 } if (screen === 'whatis') {
   return <WhatIs onBack={() => setScreen('menu')}/>
 }
-  return <Menu 
-  onStart={() => setScreen('game')}
-  onSettings={() => setScreen('settings')}
-  onAbout={() => setScreen('about')}
-  onWhatIs={() => setScreen('whatis')}
-
-  />
+  return (
+  <>
+    <Menu
+      onStart={() => setScreen('game')}
+      onSettings={() => setScreen('settings')}
+      onAbout={() => setScreen('about')}
+      onWhatIs={() => setScreen('whatis')}
+    />
+  </>
+)
 }
 
-  
 
 export default App

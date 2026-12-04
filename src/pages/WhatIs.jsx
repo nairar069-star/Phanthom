@@ -19,7 +19,7 @@ function WhatIs({ onBack }) {
 
   const cards = document.querySelectorAll(".card");
   const totalCards = cards.length;
-  const segmentSize = 1 / (totalCards + 1);
+  const segmentSize = 1 / (totalCards + 2);
 
   const cardYOffset = -4;
   const cardScaleStep = 0.035;
@@ -27,7 +27,6 @@ function WhatIs({ onBack }) {
   const isMobile = window.matchMedia("(max-width: 1000px)").matches;
   const cardEnterX = isMobile ? 250 : 800;
 
-  // card 1 dari kiri, card 2 dari kanan, dst.
   function getEnterDirection(i) {
     return i % 2 === 0 ? -1 : 1;
   }
@@ -41,36 +40,57 @@ function WhatIs({ onBack }) {
       scale: 1,
     });
   }
-
-  // semua kartu (termasuk card 1) mulai di luar layar
   cards.forEach((card, i) => setOffscreen(card, i));
 
   const incard = document.querySelector(".incard");
   gsap.set(incard, { yPercent: 100, opacity: 0})
-  console.log("incard:", incard);
 
+  const slidecards = document.querySelectorAll(".slidecard");
+  const slideDir = (i) => (i % 2 === 0 ? -1 : 1);
+  slidecards.forEach((el, i) => {
+    gsap.set(slidecards, { xPercent: 100 * slideDir(i), opacity: 0 })   
+  })
   const trigger = ScrollTrigger.create({
     trigger: ".spotlight",
     start: "top top",
-    end: `+=${window.innerHeight * 8}`,
+    end: `+=${window.innerHeight * 16}`,
     pin: true,
     pinSpacing: true,
-    scrub: 1,
+    scrub: 3,
+
     onUpdate: (self) => {
       const progress = self.progress;
+
+      const slideStart = 4 * segmentSize;
+      const slideProgress = gsap.utils.clamp(0, 1, (progress - slideStart) / segmentSize);
+
+      slidecards.forEach((el, i) => {
+        const local = gsap.utils.clamp(0, 1, slideProgress * slidecards.length - i);
+
+        const eased = gsap.parseEase("power2.out")(local);
+        gsap.set(el, { xPercent: 100 * slideDir(i) * (1 - eased), opacity: eased
+
+        }); 
+      });
+
+      const cardsProgress = 
+        progress < slideStart
+          ? progress
+          : progress < slideStart + segmentSize
+          ? slideStart
+          : progress - segmentSize;
       const activeTransition = Math.min(
-        Math.floor(progress / segmentSize),
+        Math.floor(cardsProgress / segmentSize),
         totalCards - 1
       );
       const segProgress = gsap.utils.clamp(
         0,
         1,
-        (progress - activeTransition * segmentSize) / segmentSize
+        (cardsProgress - activeTransition * segmentSize) / segmentSize
       );
 
       cards.forEach((card, i) => {
         if (i < activeTransition) {
-          // sudah masuk, menumpuk ke belakang
           const behind = activeTransition - 1 - i;
           const delayed = gsap.utils.clamp(0, 1, (segProgress - 0.3) / 0.7);
           const eased = gsap.parseEase("power2.out")(delayed);
@@ -98,17 +118,18 @@ function WhatIs({ onBack }) {
         }
       });
 
+
       const incardProgress = gsap.utils.clamp(
         0,
         1,
-        (progress - totalCards * segmentSize) / segmentSize
+        (cardsProgress - totalCards * segmentSize) / segmentSize
       )
-      const incardEased = gsap.parseEase('power3.out')(incardProgress);
+      const incardEased = gsap.parseEase('power2.out')(incardProgress);
 
       gsap.set(incard, {
         yPercent: 100 * (1 - incardEased),
         opacity: incardEased
-      })
+      });
     },
   });
 
@@ -166,20 +187,25 @@ function WhatIs({ onBack }) {
 
           After its West End premiere at Her Majesty's Theatre in London, the musical made its Broadway debut at the Majestic Theatre in New York on January 26, 1988.</p>
           </div>
-
-            <div className="card absolute top-1/2 left-1/2 w-[320px] h-[420px] md:w-[120px] md:h-[345px] rounded-2xl p-6 bg-[#ffb347] text-black shadow-2xl" id="card-4">
+            <div className="card absolute overflow-hidden top-1/2 left-1/2 w-[320px] h-[420px] md:w-[400px] md:h-[345px] rounded-2xl p-6 bg-[#ffb347] text-black shadow-2xl" id="card-4">
             
             <h1 className='absolute top-8 text-right left-8 font-playfair font-bold text-3xl'>04 - The Characters</h1>
-            <div className='card absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-6 shadow-2xl'>
+
+
+            <div className='slidecard absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-6 shadow-2xl z-20'>
               <h1>Christine Daae</h1>
             </div>
 
-            <div className='card absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-6 shadow-2xl'>
+            <div className='slidecard absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-6 shadow-2xl z-20'>
               <h1>The Phantom (Erik)</h1>
             </div>
 
-            <div className='card absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-6 shadow-2xl'>
+            <div className='slidecard absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-6 shadow-2xl z-20'>
               Raoul de Chagny
+            </div>
+
+            <div className='slidecard absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-6 shadow-2xl z-20'>
+              Meet Other Character! 
             </div>
           </div>
 
@@ -210,4 +236,3 @@ function WhatIs({ onBack }) {
 }
 
 export default WhatIs
-
