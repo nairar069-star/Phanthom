@@ -16,6 +16,14 @@
   --font-eb-garamond: 'EB Garamond', serif;
   --font-montserrat: 'Montserrat', sans-serif;
   --font-lato: 'Lato', sans-serif;
+
+  --animate-retro-blink: retro-blink 1s steps(2, start) infinite;
+
+   @keyframes retro-blink {
+    to {
+      visibility: hidden;
+    }
+  }
 }
 
 
@@ -29,7 +37,7 @@
   --base-500: #f08bff;
   --base-600: #ec71bf;
   --base-700: #111111;
-
+  --base-800: #ffb347;
 }
 
 html,
@@ -69,11 +77,15 @@ body,
   color: var(--base-100);
 }
 .card#card-4 {
-  background-color: var(--base-400);
+  background-color: var(--base-800);
   color: var(--base-700 );
 }
 .card#card-5 {
   background-color: var(--base-100);
+  color: var(--base-700);
+}
+.card#card-6 {
+  background-color: var(--base-200);
   color: var(--base-700);
 }
 
@@ -82,4 +94,14 @@ body,
     width: 90%;
     height: 50%;
   }
+}
+
+.incard#card-6 {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background: #c8ee5a;
+  color: #000;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
 }
