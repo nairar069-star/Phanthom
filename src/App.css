@@ -79,6 +79,8 @@ body,
 .card#card-4 {
   background-color: var(--base-800);
   color: var(--base-700 );
+
+  overflow: visible;
 }
 .card#card-5 {
   background-color: var(--base-100);
@@ -101,7 +103,77 @@ body,
   inset: 0;
   border-radius: 1rem;
   padding: 1.5rem;
-  background: #c8ee5a;
   color: #000;
   box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+.aution-toggler {
+  padding: 1rem 1.25rem;
+  text-transform: uppercase;
+  font-family: cursive;
+  font-weight: 500;
+  font-size: 0.9rem;
+  background-color: aquamarine;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.auction-toggler:active {
+  transform: scale(0.9);
+}
+
+.auction-overlay {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  background-color: #7b70f5;
+  clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+  will-change: clip-path;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.auction-overlay-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 75%;
+  aspect-ratio: 1;
+  background-color: #beb9f9;
+  border-radius: 50%;
+}
+
+
+.lot {
+  position:absolute;
+  width: 20vw;
+  aspect-ratio: 7/5;
+  will-change: transform;
+  z-index: 1;
+}
+
+.player {
+  position:absolute;
+  width: 30vw;
+  aspect-ratio: 16/9;
+  will-change: transform;
+  z-index: 2;
+}
+
+@media (max-width: 1000px) {
+  .auction-overlay-bg {
+    display: none;
+  }
+
+  .player {
+    width: 90vw;
+  }
+
+  .tape {
+    width: 70vw;
+  }
 }

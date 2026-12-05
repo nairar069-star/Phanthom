@@ -1,13 +1,31 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Menu from './pages/Menu'
 import Game from './components/Game'
 import Settings from './pages/Settings'
 import About from './pages/About'
 import WhatIs from './pages/WhatIs'
 
+import {ScrollTrigger} from 'gsap/ScrollTrigger'
+
 
 function App() {
   const [screen, setScreen] = useState('menu')
+
+  useEffect(() => {
+    const onFs = () => ScrollTrigger.refresh();
+    const go = () => {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+      }
+    };
+    document.addEventListener('fullscreenchange', onFs);
+    window.addEventListener('pointerdown', go,{ once:true});
+
+    return () => 
+      document.removeEventListener('fullscreenchange', onFs);
+      window.removeEventListener('pointerdown', go);
+  }, []);
 
   if (screen === 'game' ) {
     return <Game onBack={() => setScreen('menu')}/>
