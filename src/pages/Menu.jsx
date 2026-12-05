@@ -13,19 +13,19 @@ function Menu({onStart, onSettings, onAbout, onWhatIs}) {
         <button 
         onClick={onStart}
         className='
-        w-64 py-3 border border-primary-foreground rounded hover:bg-primary-foreground hover:text-primary transition font-cormorant cursor-pointer
+        w-64 py-3 border border-primary-foreground rounded hover:bg-primary-foreground hover:text-primary transition font-cormorant cursor-pointer hover-scale-105
         '>Start the Duet</button>
 
         <button 
         onClick={onSettings}
         className='
-        w-64 py-3 border border-primary-foreground rounded hover:bg-primary-foreground hover:text-primary transition font-cormorant cursor-pointer
+        w-64 py-3 border border-primary-foreground rounded hover:bg-primary-foreground hover:text-primary transition font-cormorant cursor-pointer hover-scale-105
         '>Settings</button>
 
         <button 
         onClick={onAbout}
         className='
-        w-64 py-3 border border-primary-foreground rounded hover:bg-primary-foreground hover:text-primary transition font-cormorant cursor-pointer
+        w-64 py-3 border border-primary-foreground rounded hover:bg-primary-foreground hover:text-primary transition font-cormorant cursor-pointer hover-scale-105
         '>About</button>
 
         <p className='text-xl font-playfair'>

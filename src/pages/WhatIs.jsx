@@ -215,37 +215,89 @@ function WhatIs({ onBack, onDone }) {
            
           </div>
             
-          <div className="card absolute top-1/2 left-1/2 w-[320px] h-[420px] md:w-[400px] md:h-[345px] rounded-2xl p-6 bg-[#ffb347] text-black shadow-2xl" id="card-4">
+         <div className="card absolute top-1/2 left-1/2 w-[320px] h-[420px] md:w-[400px] md:h-[345px] rounded-2xl p-6 bg-[#ffb347] text-black shadow-2xl" id="card-4">
 
             <h1 className='absolute top-8 text-right left-8 font-playfair font-bold text-3xl'>04 - The Characters</h1>
 
-            <div className='absolute rounded-2xl overflow-hidden inset-0'>
+            <div className='absolute inset-0 [clip-path:inset(-300px_0_0_0_round_1rem)]'>
 
               <div className='slidecard absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-4 shadow-2xl z-20'>
-                <h1 className='font-playfair text-3xl italic'>Christine Daaé</h1>
+                <h1 className='font-playfair text-5xl absolute left-8 italic'>Christine Daaé</h1>
+                <img
+                  src='/ch.png'
+                  alt='Christine Daaé'
+                  className='absolute -bottom-10 -right-0 h-[430px] w-auto max-w-none object-contain pointer-events-none z-10 right-0'
+                />
+
+                <img src='/ch4.png' className='absolute h-[430px] w-auto max-w-none -scale-x-100 object-contain pointer-events-none: -right-20 -top-35'>
+                </img>
+
+                <img src='/bab.png' className='absolute h-[620px] w-auto max-w-none -scale-x-100 object-contain pointer-events-none right-5 -top-25' >
+                </img>
+
+
+                <p className='font-playfair text-base top-20 w-100 absolute left-10'>
+                  Christine Daaé is the main female protagonist of the story. She is a gifted young soprano with an extraordinary musical talent, inherited from her father, who was a violinist and composer. When she was a child, her father often told her fairy tales about the mysterious "Angel of Music," a heavenly being who would guide and inspire musicians. After his death, Christine grows up believing that the mysterious voice secretly teaching her at the Palais Garnier is the Angel of Music her father once spoke of.
+                </p>
               </div>
 
               <div className='slidecard absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-4 shadow-2xl z-20'>
-                <h1 className='font-playfair text-3xl relative italic text-right'>The Phantom - Erik</h1>
+                <h1 className='font-playfair absolute right-28 text-5xl italic text-right'>The Phantom - Erik</h1>
+
+                <img src='/phantom.png' className='absolute h-[430px] -left-30 -top-5 -scale-x-100'>
+              </img>
+
+                <img src='/phantom3.png' className='absolute h-[290px] -scale-x-100 left-38 top-20'>
+              </img>
+                
+              <img src='/zam.png'className='absolute h-[650px] w-auto max-w-none object-contain pointer-events-none -top-40 -left-0'></img>
+
+              <img src='/mask.png' className='absolute h-[160px] w-auto max-w-none object-contain pointer-events-none bottom-2 right-2 rotate-15'></img>
+
+              <p className='absolute text-base font-playfair w-80 right-35 top-20 text-center'>
+                Erik, known as the Phantom of the Opera, is a mysterious musical genius who lives hidden beneath the Palais Garnier. Rejected by society because of his facial deformity, he spends his life in isolation. Fascinated by Christine's voice, he secretly becomes her music teacher, claiming to be the "Angel of Music." However, his admiration soon turns into an obsessive and possessive love.
+              </p>
+
               </div>
+
+            
 
               <div className='slidecard absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-6 shadow-2xl z-20'>
-                <h1 className='font-playfair text-3xl italic'>Raoul de Chagny</h1>
-              </div>
 
+                <h1 className='font-playfair text-5xl absolute left-10 italic'>Raoul de Chagny</h1>
+
+                <img src='/raoul.png' className='absolute -top-30 -right-40 h-[640px] w-auto max-w-none object-contain pointer-events-none' />
+
+                <img src='/raoul2.png' className='absolute h-[380px] w-auto max-w-none object-contain pointer-events-none right-60 -bottom-20 -scale-x-100 z-10'></img>
+
+                <img src='/wowo.png' className='absolute h-[450px] object-contain pointer-events-none w-auto max-w-none right-20 -top-15 -scale-x-100'></img>
+
+                <p className='absolute text-base font-playfair w-100 top-23 left-10'>
+                  Raoul, the Vicomte de Chagny, is Christine Daaé's childhood friend and devoted admirer. Beneath his aristocratic status lies a courageous and determined young man willing to risk everything for the woman he loves. 
+                </p>
+
+                <p className='absolute text-base font-playfair w-85 bottom-14 left-10'>
+                  When he discovers the Phantom's growing obsession with Christine, Raoul becomes determined to save her, even if it means confronting the mysterious figure lurking beneath the opera house.
+                </p>
+
+                
+              </div>
               <div className='slidecard absolute text-amber-300 bg-blue-950 inset-0 rounded-2xl p-6 shadow-2xl z-20'>
-                <h1 className='relative text-center flex text-3xl justify-center top-20 font-playfair'>Meet Other Characters!</h1>
-                <p>nanti ini bakal ke ini ya ada nanti soal character page</p>
-              </div>
+                <h1 className='text-center flex text-5xl justify-center top-30 relative font-playfair z-10 font-bold'><p className='text-red-700 text-6xl'>M</p>eet {''}<p className='text-red-700'>Other Charac</p>ters!</h1>
 
+                <img className='absolute h-[400px] object-contain pointer-events-none w-auto max-w-none right-40 -top-15' src='/firmin andre.png'>
+                </img>
+
+                <img className='absolute h-[420px] object-contain pointer-events-none w-auto max-w-none -right-15 -bottom-15' src='/giry.png'></img>
+
+                <img className='absolute h-[420px] object-contain pointer-events-none w-auto max-w-none -left-15 -bottom-35 z-10' src='carlotta.png'></img>
+
+                <img className='absolute h-[370px] object-contain pointer-events-none w-auto max-w-none left-10 -top-5 scale-x-100' src='piangi.png'></img>
+
+              </div>
             </div>
-
-            <img
-              src='/ch.png'
-              alt='Christine Daaé'
-              className='absolute -top-24 right-2 h-[640px] w-auto max-w-none object-contain pointer-events-none z-30'
-              />
           </div>
+          
 
           <div className="card absolute overflow-hidden top-1/2 left-1/2 w-[320px] h-[420px] md:w-[100px] md:h-[410px] rounded-2xl p-6 bg-[#f5f5f5] text-black shadow-2xl" id="card-5">
           <h1 className='absolute font-playfair text-3xl font-bold left-8 top-8 text-right'>05 - Behind the Curtain</h1>
